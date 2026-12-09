@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>Mis webs guardadas</title>
+<title>Webs para explorar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -219,17 +219,14 @@
 <header class="top">
   <div class="wrap top-inner">
     <div class="source-line">
-      <span>Instagram</span><span class="dot"></span>
-      <span>Colecciones <strong>“webs”</strong> y <strong>“more webs”</strong></span><span class="dot"></span>
-      <span>@ezzpee_17</span><span class="dot"></span>
-      <span>Revisado el 8 de diciembre de 2026</span>
+      <span>Directorio de webs</span>
     </div>
-    <h1>Mis webs <em>guardadas</em></h1>
-    <p class="lede">Todas las webs que aparecen en los reels que tienes guardados en las colecciones “webs” y “more webs”, sin repetir las que salen en varios reels. Toca cualquiera para abrirla.</p>
+    <h1>Webs para <em>explorar</em></h1>
+    <p class="lede">Una selección de herramientas, juegos, mapas y proyectos interactivos. Filtra o busca para encontrar algo interesante.</p>
     <div class="stats">
       <div class="stat"><b>64</b><span>webs con enlace directo</span></div>
-      <div class="stat"><b>80</b><span>reels revisados</span></div>
-      <div class="stat"><b>18</b><span>nombres sin dominio visible</span></div>
+      <div class="stat"><b>82</b><span>entradas catalogadas</span></div>
+      <div class="stat"><b>18</b><span>entradas sin enlace</span></div>
       <div class="stat"><b>6</b><span>categorías</span></div>
     </div>
   </div>
@@ -258,16 +255,6 @@
     <button type="button" id="resetFilters">Ver todas las webs</button>
   </div>
 </div>
-
-<footer class="wrap">
-  <div class="note">
-    <div class="n-ico" aria-hidden="true">!</div>
-    <div>
-      <p><strong>Puede faltar 1 reel.</strong> Instagram muestra 78 guardados en la colección “webs”, pero solo deja ver 77, así que una web podría no estar en esta lista.</p>
-      <p>La colección <strong>“more webs”</strong> (3 reels) está incluida en su propia sección, antes de los nombres sin dominio visible.</p>
-    </div>
-  </div>
-</footer>
 
 <script>
 var CATEGORIES = [
@@ -321,15 +308,15 @@ var ITEMS = [
   {c:"codigo", d:"byte-sized-algorithms.vercel.app", url:"https://byte-sized-algorithms.vercel.app", desc:"Algoritmos y estructuras de datos con visualizaciones interactivas."},
   {c:"codigo", d:"runable.com", url:"https://runable.com", desc:"Crear casi cualquier cosa con código."},
   {c:"codigo", d:"napkin.ai", url:"https://napkin.ai", desc:"Convertir texto en visuales."},
-  {c:"codigo", d:"mindblown.ai", url:"https://mindblown.ai", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
-  {c:"codigo", d:"tweeks.io", url:"https://tweeks.io", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
-  {c:"codigo", d:"queng.com", url:"https://queng.com", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
-  {c:"codigo", d:"esp-labs-web.vercel.app", url:"https://esp-labs-web.vercel.app", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
+  {c:"codigo", d:"mindblown.ai", url:"https://mindblown.ai", desc:"Descripción no disponible."},
+  {c:"codigo", d:"tweeks.io", url:"https://tweeks.io", desc:"Descripción no disponible."},
+  {c:"codigo", d:"queng.com", url:"https://queng.com", desc:"Descripción no disponible."},
+  {c:"codigo", d:"esp-labs-web.vercel.app", url:"https://esp-labs-web.vercel.app", desc:"Descripción no disponible."},
   {c:"codigo", d:"jherr.github.io", url:"https://jherr.github.io", desc:"Lecciones de fotografía."},
-  {c:"codigo", d:"textmatchcut.app", url:"https://textmatchcut.app", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
-  {c:"codigo", d:"lab.patrickheintzmann.com", url:"https://lab.patrickheintzmann.com", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
-  {c:"codigo", d:"atlas.aim.best", url:"https://atlas.aim.best", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
-  {c:"codigo", d:"fff.cmiscm.com", url:"https://fff.cmiscm.com", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
+  {c:"codigo", d:"textmatchcut.app", url:"https://textmatchcut.app", desc:"Descripción no disponible."},
+  {c:"codigo", d:"lab.patrickheintzmann.com", url:"https://lab.patrickheintzmann.com", desc:"Descripción no disponible."},
+  {c:"codigo", d:"atlas.aim.best", url:"https://atlas.aim.best", desc:"Descripción no disponible."},
+  {c:"codigo", d:"fff.cmiscm.com", url:"https://fff.cmiscm.com", desc:"Descripción no disponible."},
 
   /* Ciencia, ingeniería y aprender */
   {c:"ciencia", d:"chemistry-en.nobook.com", url:"https://chemistry-en.nobook.com", desc:"Experimentos de química."},
@@ -345,11 +332,11 @@ var ITEMS = [
   {c:"ocio", d:"tv.garden", url:"https://tv.garden", desc:"Ver canales de televisión de todo el mundo."},
   {c:"ocio", d:"worldmonitor.app", url:"https://worldmonitor.app", desc:"Geopolítica y eventos mundiales en tiempo real."},
   {c:"ocio", d:"neal.fun", url:"https://neal.fun", desc:"Juegos y webs curiosas, como crear peleas."},
-  {c:"ocio", d:"ismycomputeronfire.com", url:"https://ismycomputeronfire.com", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
-  {c:"ocio", d:"thefreemovie.buzz", url:"https://thefreemovie.buzz", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
-  {c:"ocio", d:"absurd.website", url:"https://absurd.website", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
-  {c:"ocio", d:"proprivacy.com", url:"https://proprivacy.com", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
-  {c:"ocio", d:"nodo313.net", url:"https://nodo313.net", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
+  {c:"ocio", d:"ismycomputeronfire.com", url:"https://ismycomputeronfire.com", desc:"Descripción no disponible."},
+  {c:"ocio", d:"thefreemovie.buzz", url:"https://thefreemovie.buzz", desc:"Descripción no disponible."},
+  {c:"ocio", d:"absurd.website", url:"https://absurd.website", desc:"Descripción no disponible."},
+  {c:"ocio", d:"proprivacy.com", url:"https://proprivacy.com", desc:"Descripción no disponible."},
+  {c:"ocio", d:"nodo313.net", url:"https://nodo313.net", desc:"Descripción no disponible."},
   {c:"ocio", d:"playglenn.com", url:"https://playglenn.com", desc:"Simulador de vuelo."},
 
   /* More webs */
