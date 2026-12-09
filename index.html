@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Mis webs guardadas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f5;
+    --bg2:#e6ebf0;
+    --surface:#ffffff;
+    --surface2:#f7f8fa;
+    --ink:#10131a;
+    --ink2:#4a5263;
+    --ink3:#7a8496;
+    --line:#d9dfe8;
+    --accent:#5b3df0;
+    --accent-ink:#ffffff;
+    --accent-soft:#ece8ff;
+    --teal:#0a7a6b;
+    --teal-soft:#dff3ef;
+    --amber:#9a5b00;
+    --amber-soft:#fdeecb;
+    --shadow:0 1px 2px rgba(16,19,26,.06), 0 8px 24px rgba(16,19,26,.06);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d0f14;
+      --bg2:#11141c;
+      --surface:#171a22;
+      --surface2:#1d212c;
+      --ink:#f2f3f7;
+      --ink2:#b6bdcc;
+      --ink3:#7e879b;
+      --line:#2a2f3d;
+      --accent:#8b76ff;
+      --accent-ink:#12101f;
+      --accent-soft:#2a2348;
+      --teal:#3ec9b2;
+      --teal-soft:#14332e;
+      --amber:#f0b84a;
+      --amber-soft:#3a2d10;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Archivo", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header.top{
+    background:var(--ink);
+    color:#f4f5f8;
+    overflow:hidden;
+    position:relative;
+  }
+  @media (prefers-color-scheme: dark){
+    header.top{background:#05060a;border-bottom:1px solid var(--line)}
+  }
+  header.top::after{
+    content:"";
+    position:absolute;inset:auto -10% -70% auto;width:560px;height:560px;border-radius:50%;
+    background:radial-gradient(circle, rgba(91,61,240,.55), transparent 65%);
+    pointer-events:none;
+  }
+  .top-inner{position:relative;z-index:1;padding:36px 0 30px}
+  .source-line{
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+    font-family:"IBM Plex Mono", monospace;font-size:12.5px;letter-spacing:.02em;color:#c6cad6;
+  }
+  .source-line .dot{width:4px;height:4px;border-radius:50%;background:#8b76ff}
+  .source-line strong{color:#fff;font-weight:600}
+  h1{
+    margin:16px 0 10px;
+    font-size:clamp(38px, 6vw, 64px);
+    line-height:.95;letter-spacing:-.03em;font-weight:900;
+    max-width:12ch;
+  }
+  h1 em{font-style:normal;color:#a794ff}
+  .lede{margin:0;max-width:62ch;font-size:16.5px;line-height:1.55;color:#d6d9e2}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .stat{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+    border-radius:14px;padding:12px 16px;min-width:118px;
+  }
+  .stat b{display:block;font-size:26px;line-height:1;font-weight:800;letter-spacing:-.02em}
+  .stat span{display:block;margin-top:5px;font-size:12px;color:#b9becd;line-height:1.3}
+
+  /* Controls */
+  .controls{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .controls-inner{padding:14px 0 12px}
+  .search-row{display:flex;gap:10px;align-items:stretch}
+  .search-box{flex:1;position:relative}
+  .search-box svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink3);pointer-events:none}
+  #search{
+    width:100%;height:48px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);
+    padding:0 44px 0 42px;font:inherit;font-size:15.5px;outline:none;
+    box-shadow:var(--shadow);
+  }
+  #search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  #clearSearch{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    width:36px;height:36px;border-radius:50%;border:0;background:var(--surface2);color:var(--ink2);
+    display:none;align-items:center;justify-content:center;cursor:pointer;font-size:16px;line-height:1;
+  }
+  #clearSearch.show{display:flex}
+  .count-pill{
+    display:flex;align-items:center;gap:6px;white-space:nowrap;
+    font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink2);
+    padding:0 4px;
+  }
+  .count-pill b{color:var(--ink);font-size:15px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .pill{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink2);
+    border-radius:999px;padding:9px 14px;min-height:40px;
+    font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .pill small{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:500;opacity:.75}
+  .pill:hover{border-color:var(--accent);color:var(--ink)}
+  .pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .pill:focus-visible, a.card:focus-visible, #search:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* Sections */
+  main{padding:8px 0 20px}
+  section.cat{padding:26px 0 6px}
+  section.cat[hidden]{display:none}
+  .cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .cat-head h2{margin:0;font-size:22px;letter-spacing:-.02em;font-weight:800}
+  .cat-head p{margin:0;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.grid{grid-template-columns:1fr}}
+
+  a.card, div.card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:8px;
+    box-shadow:var(--shadow);min-height:118px;
+  }
+  a.card{transition:border-color .15s ease, transform .15s ease}
+  a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  @media (prefers-reduced-motion: reduce){a.card{transition:none}a.card:hover{transform:none}html{scroll-behavior:auto}}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .avatar{
+    width:38px;height:38px;border-radius:11px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:16px;letter-spacing:-.02em;
+    background:var(--accent-soft);color:var(--accent);
+  }
+  .cat-teal .avatar{background:var(--teal-soft);color:var(--teal)}
+  .go{
+    width:32px;height:32px;border-radius:50%;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--surface2);color:var(--ink2);font-size:15px;
+  }
+  a.card:hover .go{background:var(--accent);color:var(--accent-ink)}
+  .domain{
+    font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600;letter-spacing:-.01em;
+    word-break:break-word;line-height:1.3;
+  }
+  .desc{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink2)}
+  .name-only .domain{font-family:"Archivo",sans-serif;font-size:16px;font-weight:700}
+  .badge{
+    align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    background:var(--amber-soft);color:var(--amber);border-radius:999px;padding:4px 9px;
+  }
+
+  .empty{
+    display:none;text-align:center;padding:56px 20px;background:var(--surface);
+    border:1px dashed var(--line);border-radius:var(--radius);margin-top:26px;
+  }
+  .empty.show{display:block}
+  .empty h3{margin:0 0 6px;font-size:19px}
+  .empty p{margin:0;color:var(--ink2);font-size:14.5px}
+  .empty button{
+    margin-top:16px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;
+    padding:10px 18px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:44px;
+  }
+
+  footer{padding:28px 0 44px}
+  .note{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;display:flex;gap:14px;align-items:flex-start;
+  }
+  .note .n-ico{
+    width:36px;height:36px;border-radius:50%;background:var(--amber-soft);color:var(--amber);
+    display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;font-size:16px;
+  }
+  .note p{margin:0;font-size:14px;line-height:1.6;color:var(--ink2)}
+  .note p strong{color:var(--ink)}
+  .note p + p{margin-top:6px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="source-line">
+      <span>Instagram</span><span class="dot"></span>
+      <span>Colecciones <strong>“webs”</strong> y <strong>“more webs”</strong></span><span class="dot"></span>
+      <span>@ezzpee_17</span><span class="dot"></span>
+      <span>Revisado el 8 de diciembre de 2026</span>
+    </div>
+    <h1>Mis webs <em>guardadas</em></h1>
+    <p class="lede">Todas las webs que aparecen en los reels que tienes guardados en las colecciones “webs” y “more webs”, sin repetir las que salen en varios reels. Toca cualquiera para abrirla.</p>
+    <div class="stats">
+      <div class="stat"><b>64</b><span>webs con enlace directo</span></div>
+      <div class="stat"><b>80</b><span>reels revisados</span></div>
+      <div class="stat"><b>18</b><span>nombres sin dominio visible</span></div>
+      <div class="stat"><b>6</b><span>categorías</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap controls-inner">
+    <div class="search-row">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Buscar una web… prueba “mapas”, “coche” o “3D”" aria-label="Buscar una web" autocomplete="off" />
+        <button id="clearSearch" type="button" aria-label="Borrar búsqueda">✕</button>
+      </div>
+      <div class="count-pill" aria-live="polite"><b id="visibleCount">82</b><span>resultados</span></div>
+    </div>
+    <div class="pills" id="pills" role="group" aria-label="Filtrar por categoría"></div>
+  </div>
+</div>
+
+<main class="wrap" id="main"></main>
+
+<div class="wrap">
+  <div class="empty" id="emptyState">
+    <h3>Nada con ese nombre</h3>
+    <p>No hay ninguna web guardada que coincida con tu búsqueda.</p>
+    <button type="button" id="resetFilters">Ver todas las webs</button>
+  </div>
+</div>
+
+<footer class="wrap">
+  <div class="note">
+    <div class="n-ico" aria-hidden="true">!</div>
+    <div>
+      <p><strong>Puede faltar 1 reel.</strong> Instagram muestra 78 guardados en la colección “webs”, pero solo deja ver 77, así que una web podría no estar en esta lista.</p>
+      <p>La colección <strong>“more webs”</strong> (3 reels) está incluida en su propia sección, antes de los nombres sin dominio visible.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+var CATEGORIES = [
+  { id:"juegos",  title:"Coches, juegos y simuladores", teal:false },
+  { id:"diseno",  title:"Mapas, diseño y 3D", teal:true },
+  { id:"codigo",  title:"Código, IA y productividad", teal:false },
+  { id:"ciencia", title:"Ciencia, ingeniería y aprender", teal:true },
+  { id:"ocio",    title:"TV, mundo y ocio", teal:false },
+  { id:"morewebs", title:"More webs", teal:true },
+  { id:"sindominio", title:"Sin dominio visible en el reel", teal:false }
+];
+
+var ITEMS = [
+  /* Coches, juegos y simuladores */
+  {c:"juegos", d:"gitdiagram.com", url:"https://gitdiagram.com", desc:"Mapa interactivo de cualquier repo de GitHub."},
+  {c:"juegos", d:"gitingest.com", url:"https://gitingest.com", desc:"Todo el código de un repo en una página, para pasárselo a una IA."},
+  {c:"juegos", d:"transitrush.com", url:"https://transitrush.com", desc:"Excavar un metro bajo el Toronto real."},
+  {c:"juegos", d:"cityrt.com", url:"https://cityrt.com", desc:"Construir y estirar tu propia ciudad."},
+  {c:"juegos", d:"spark-to-wheels.vercel.app", url:"https://spark-to-wheels.vercel.app", desc:"Aprender cómo funciona un coche con simulaciones."},
+  {c:"juegos", d:"dirtbound.app", url:"https://dirtbound.app", desc:"Juego de rally en el navegador."},
+  {c:"juegos", d:"librecorsa.org", url:"https://librecorsa.org", desc:"Carreras de F1 en el navegador."},
+  {c:"juegos", d:"slowroads.io", url:"https://slowroads.io", desc:"Conducir por carreteras generadas en el navegador."},
+  {c:"juegos", d:"simulator.electude.com", url:"https://simulator.electude.com", desc:"Simulador de reparación de coches."},
+  {c:"juegos", d:"modsnation.com", url:"https://modsnation.com", desc:"Tunear y diseñar coches."},
+  {c:"juegos", d:"autocatalogarchive.com", url:"https://autocatalogarchive.com", desc:"Folletos oficiales de casi cualquier coche."},
+  {c:"juegos", d:"nukesimulation.com", url:"https://nukesimulation.com", desc:"Simulaciones interactivas de explosiones nucleares."},
+  {c:"juegos", d:"messenger.abeto.co", url:"https://messenger.abeto.co", desc:"Juego de mundo abierto en el navegador."},
+  {c:"juegos", d:"flashmuseum.org", url:"https://flashmuseum.org", desc:"Miles de juegos Flash clásicos en el navegador."},
+  {c:"juegos", d:"rec0ded88.com", url:"https://rec0ded88.com", desc:"Juegos retro en el navegador, sin registro."},
+  {c:"juegos", d:"emupedia.net", url:"https://emupedia.net", desc:"Juegos retro de PC."},
+
+  /* Mapas, diseño y 3D */
+  {c:"diseno", d:"terraink.app", url:"https://terraink.app", desc:"Convertir una ciudad en un póster con estilo."},
+  {c:"diseno", d:"maps.rayon.design", url:"https://maps.rayon.design", desc:"Convertir ubicaciones reales en mapas CAD."},
+  {c:"diseno", d:"topoexport.com", url:"https://topoexport.com", desc:"Mapas 2D y 3D de cualquier lugar."},
+  {c:"diseno", d:"mapgenie.io", url:"https://mapgenie.io", desc:"Mapas interactivos de un montón de juegos."},
+  {c:"diseno", d:"shademap.app", url:"https://shademap.app", desc:"Ver las sombras en cualquier lugar del mundo."},
+  {c:"diseno", d:"planner5d.com", url:"https://planner5d.com", desc:"Diseñar tu habitación en 3D."},
+  {c:"diseno", d:"intangible.ai", url:"https://intangible.ai", desc:"Construir modelos 3D."},
+  {c:"diseno", d:"dgnamo.com/kitchen", url:"https://dgnamo.com/kitchen", desc:"Componentes React UI gratis."},
+  {c:"diseno", d:"ui8.dev", url:"https://ui8.dev", desc:"Crear formas 3D personalizadas gratis."},
+  {c:"diseno", d:"animejs.com", url:"https://animejs.com", desc:"Componentes animados."},
+  {c:"diseno", d:"swishy.ai", url:"https://swishy.ai", desc:"Encontrar casi cualquier animación."},
+  {c:"diseno", d:"tooools.app", url:"https://tooools.app", desc:"Efectos para imágenes."},
+  {c:"diseno", d:"asc11.com", url:"https://asc11.com", desc:"Convertirlo todo en ASCII animado."},
+  {c:"diseno", d:"oskarstalberg.com", url:"https://oskarstalberg.com", desc:"Crear un mini pueblo personalizado."},
+  {c:"diseno", d:"arnis.com", url:"https://arnis.com", desc:"Generador de mapas estilo GTA."},
+
+  /* Código, IA y productividad */
+  {c:"codigo", d:"8020.ai", url:"https://8020.ai", desc:"Recursos de IA."},
+  {c:"codigo", d:"byte-sized-algorithms.vercel.app", url:"https://byte-sized-algorithms.vercel.app", desc:"Algoritmos y estructuras de datos con visualizaciones interactivas."},
+  {c:"codigo", d:"runable.com", url:"https://runable.com", desc:"Crear casi cualquier cosa con código."},
+  {c:"codigo", d:"napkin.ai", url:"https://napkin.ai", desc:"Convertir texto en visuales."},
+  {c:"codigo", d:"mindblown.ai", url:"https://mindblown.ai", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
+  {c:"codigo", d:"tweeks.io", url:"https://tweeks.io", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
+  {c:"codigo", d:"queng.com", url:"https://queng.com", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
+  {c:"codigo", d:"esp-labs-web.vercel.app", url:"https://esp-labs-web.vercel.app", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
+  {c:"codigo", d:"jherr.github.io", url:"https://jherr.github.io", desc:"Lecciones de fotografía."},
+  {c:"codigo", d:"textmatchcut.app", url:"https://textmatchcut.app", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
+  {c:"codigo", d:"lab.patrickheintzmann.com", url:"https://lab.patrickheintzmann.com", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
+  {c:"codigo", d:"atlas.aim.best", url:"https://atlas.aim.best", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
+  {c:"codigo", d:"fff.cmiscm.com", url:"https://fff.cmiscm.com", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
+
+  /* Ciencia, ingeniería y aprender */
+  {c:"ciencia", d:"chemistry-en.nobook.com", url:"https://chemistry-en.nobook.com", desc:"Experimentos de química."},
+  {c:"ciencia", d:"javalab.org", url:"https://javalab.org", desc:"Simular experimentos de física y química."},
+  {c:"ciencia", d:"skill-lync.com", url:"https://skill-lync.com", desc:"Cursos y calculadoras de ingeniería."},
+  {c:"ciencia", d:"dofsimulator.net", url:"https://dofsimulator.net", desc:"Cómo funcionan juntos los ajustes de cámara."},
+  {c:"ciencia", d:"animagraffs.com", url:"https://animagraffs.com", desc:"Cómo se construyen y funcionan las cosas."},
+  {c:"ciencia", d:"ifixit.com", url:"https://ifixit.com", desc:"Reparar casi cualquier cosa."},
+  {c:"ciencia", d:"hooktheory.com", url:"https://hooktheory.com", desc:"Teoría musical para músicos."},
+  {c:"ciencia", d:"freesewing.org", url:"https://freesewing.org", desc:"Patrones de costura a medida."},
+
+  /* TV, mundo y ocio */
+  {c:"ocio", d:"tv.garden", url:"https://tv.garden", desc:"Ver canales de televisión de todo el mundo."},
+  {c:"ocio", d:"worldmonitor.app", url:"https://worldmonitor.app", desc:"Geopolítica y eventos mundiales en tiempo real."},
+  {c:"ocio", d:"neal.fun", url:"https://neal.fun", desc:"Juegos y webs curiosas, como crear peleas."},
+  {c:"ocio", d:"ismycomputeronfire.com", url:"https://ismycomputeronfire.com", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
+  {c:"ocio", d:"thefreemovie.buzz", url:"https://thefreemovie.buzz", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
+  {c:"ocio", d:"absurd.website", url:"https://absurd.website", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
+  {c:"ocio", d:"proprivacy.com", url:"https://proprivacy.com", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
+  {c:"ocio", d:"nodo313.net", url:"https://nodo313.net", desc:"Aparece en uno de tus reels guardados, sin descripción visible."},
+  {c:"ocio", d:"playglenn.com", url:"https://playglenn.com", desc:"Simulador de vuelo."},
+
+  /* More webs */
+  {c:"morewebs", d:"engx3d.com", url:"https://engx3d.com", desc:"Simulador 3D online para aprender cómo funcionan distintos tipos de maquinaria."},
+  {c:"morewebs", d:"rally52.com", url:"https://rally52.com", desc:"Un reto diario de rally: una carretera, tres intentos."},
+  {c:"morewebs", d:"well-kept-secrets.vercel.app", url:"https://well-kept-secrets.vercel.app", desc:"Cómo funcionan internet, el cifrado, Bitcoin y los sistemas de seguridad, con animaciones interactivas."},
+
+  /* Sin dominio visible */
+  {c:"sindominio", d:"Swarm Rebuild", url:"", desc:"Extensión de Chrome para ver cómo se “reconstruye” una web."},
+  {c:"sindominio", d:"Motor RB26 del GT-R R34", url:"", desc:"Motor interactivo en el navegador."},
+  {c:"sindominio", d:"TapeMotion", url:"", desc:"Simulador de ECU / reprogramación."},
+  {c:"sindominio", d:"Vault", url:"", desc:"Archivo de grabaciones históricas para samplear; el link lo mandan por DM si comentas."},
+  {c:"sindominio", d:"Osiris", url:"", desc:"Panel OSINT."},
+  {c:"sindominio", d:"Crucix", url:"", desc:"Panel OSINT."},
+  {c:"sindominio", d:"TestFit", url:"", desc:"Software inmobiliario."},
+  {c:"sindominio", d:"Krea", url:"", desc:"App de iPad para pasar de boceto a render."},
+  {c:"sindominio", d:"It’s Centred That", url:"", desc:"Juego para diseñadores."},
+  {c:"sindominio", d:"What the Hex?", url:"", desc:"Juego para diseñadores."},
+  {c:"sindominio", d:"Staredown", url:"", desc:"Juego para diseñadores."},
+  {c:"sindominio", d:"Can’t Unsee", url:"", desc:"Juego para diseñadores."},
+  {c:"sindominio", d:"Color", url:"", desc:"Juego para diseñadores."},
+  {c:"sindominio", d:"City Transport Manager", url:"", desc:"Es una app, no una web."},
+  {c:"sindominio", d:"Flip Clock", url:"", desc:"Es una app, no una web."},
+  {c:"sindominio", d:"Shizucall Recorder", url:"", desc:"Es una app, no una web."},
+  {c:"sindominio", d:"Owndroid", url:"", desc:"Es una app, no una web."},
+  {c:"sindominio", d:"Delta", url:"", desc:"Es una app, no una web."}
+];
+
+var main = document.getElementById("main");
+var pillsEl = document.getElementById("pills");
+var searchEl = document.getElementById("search");
+var clearBtn = document.getElementById("clearSearch");
+var countEl = document.getElementById("visibleCount");
+var emptyEl = document.getElementById("emptyState");
+var activeCat = "all";
+
+function initialOf(text){
+  var clean = text.replace(/^www\./,"");
+  return clean.charAt(0).toUpperCase();
+}
+function esc(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function render(){
+  var html = "";
+  CATEGORIES.forEach(function(cat){
+    var items = ITEMS.filter(function(i){ return i.c === cat.id; });
+    html += '<section class="cat' + (cat.teal ? " cat-teal" : "") + '" data-cat="' + cat.id + '">';
+    html += '<div class="cat-head"><h2>' + esc(cat.title) + '</h2><p>' + items.length + (items.length===1 ? " web" : " webs") + '</p></div>';
+    html += '<div class="grid">';
+    items.forEach(function(item){
+      var searchText = (item.d + " " + item.desc + " " + cat.title).toLowerCase();
+      if(item.url){
+        html += '<a class="card" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer" data-search="' + esc(searchText) + '" data-cat="' + cat.id + '">'
+          + '<div class="card-top"><div class="avatar" aria-hidden="true">' + esc(initialOf(item.d)) + '</div><div class="go" aria-hidden="true">↗</div></div>'
+          + '<div class="domain">' + esc(item.d) + '</div>'
+          + '<p class="desc">' + esc(item.desc) + '</p>'
+          + '</a>';
+      } else {
+        html += '<div class="card name-only" data-search="' + esc(searchText) + '" data-cat="' + cat.id + '">'
+          + '<div class="card-top"><div class="avatar" aria-hidden="true">' + esc(initialOf(item.d)) + '</div></div>'
+          + '<div class="domain">' + esc(item.d) + '</div>'
+          + '<p class="desc">' + esc(item.desc) + '</p>'
+          + '<span class="badge">Sin enlace en el reel</span>'
+          + '</div>';
+      }
+    });
+    html += '</div></section>';
+  });
+  main.innerHTML = html;
+}
+
+function renderPills(){
+  var counts = { all: ITEMS.length };
+  CATEGORIES.forEach(function(cat){
+    counts[cat.id] = ITEMS.filter(function(i){ return i.c === cat.id; }).length;
+  });
+  var html = '<button type="button" class="pill" data-pill="all" aria-pressed="' + (activeCat==="all") + '">Todas <small>' + counts.all + '</small></button>';
+  CATEGORIES.forEach(function(cat){
+    html += '<button type="button" class="pill" data-pill="' + cat.id + '" aria-pressed="' + (activeCat===cat.id) + '">' + esc(cat.title) + ' <small>' + counts[cat.id] + '</small></button>';
+  });
+  pillsEl.innerHTML = html;
+  var btns = pillsEl.querySelectorAll("[data-pill]");
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){
+      activeCat = this.getAttribute("data-pill");
+      renderPills();
+      applyFilters();
+    });
+  }
+}
+
+function normalize(s){
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+
+function applyFilters(){
+  var q = normalize(searchEl.value.trim());
+  var visible = 0;
+  var sections = main.querySelectorAll("section.cat");
+  sections.forEach(function(sec){
+    var secVisible = 0;
+    var cards = sec.querySelectorAll(".card");
+    cards.forEach(function(card){
+      var matchCat = (activeCat==="all" || card.getAttribute("data-cat")===activeCat);
+      var matchQ = (!q || normalize(card.getAttribute("data-search")).indexOf(q) !== -1);
+      var show = matchCat && matchQ;
+      card.style.display = show ? "" : "none";
+      if(show){ secVisible++; visible++; }
+    });
+    sec.hidden = secVisible===0;
+    var counter = sec.querySelector(".cat-head p");
+    if(counter) counter.textContent = secVisible + (secVisible===1 ? " web" : " webs");
+  });
+  countEl.textContent = visible;
+  emptyEl.classList.toggle("show", visible===0);
+  clearBtn.classList.toggle("show", searchEl.value.length>0);
+}
+
+searchEl.addEventListener("input", applyFilters);
+clearBtn.addEventListener("click", function(){ searchEl.value=""; applyFilters(); searchEl.focus(); });
+document.getElementById("resetFilters").addEventListener("click", function(){
+  searchEl.value=""; activeCat="all"; renderPills(); applyFilters();
+});
+
+render();
+renderPills();
+applyFilters();
+</script>
+</body>
+</html>
