@@ -231,9 +231,9 @@
     <h1>Webs para <em>explorar</em></h1>
     <p class="lede">Una selección de herramientas, juegos, mapas y proyectos interactivos. Filtra o busca para encontrar algo interesante.</p>
     <div class="stats">
-      <div class="stat"><b>72</b><span>webs con enlace directo</span></div>
-      <div class="stat"><b>93</b><span>entradas catalogadas</span></div>
-      <div class="stat"><b>21</b><span>entradas sin enlace</span></div>
+      <div class="stat"><b>82</b><span>webs con enlace directo</span></div>
+      <div class="stat"><b>106</b><span>entradas catalogadas</span></div>
+      <div class="stat"><b>24</b><span>entradas sin enlace</span></div>
       <div class="stat"><b>6</b><span>categorías</span></div>
     </div>
   </div>
@@ -247,7 +247,7 @@
         <input id="search" type="search" placeholder="Buscar una web… prueba “mapas”, “coche” o “3D”" aria-label="Buscar una web" autocomplete="off" />
         <button id="clearSearch" type="button" aria-label="Borrar búsqueda">✕</button>
       </div>
-      <div class="count-pill" aria-live="polite"><b id="visibleCount">93</b><span>resultados</span></div>
+      <div class="count-pill" aria-live="polite"><b id="visibleCount">106</b><span>resultados</span></div>
     </div>
     <div class="pills" id="pills" role="group" aria-label="Filtrar por categoría"></div>
   </div>
@@ -281,7 +281,7 @@ var ITEMS = [
   {c:"juegos", d:"transitrush.com", url:"https://transitrush.com", desc:"Excavar un metro bajo el Toronto real."},
   {c:"juegos", d:"cityrt.com", url:"https://cityrt.com", desc:"Construir y estirar tu propia ciudad."},
   {c:"juegos", d:"spark-to-wheels.vercel.app", url:"https://spark-to-wheels.vercel.app", desc:"Aprender cómo funciona un coche con simulaciones."},
-  {c:"juegos", d:"dirtbound.app", url:"https://dirtbound.app", desc:"Juego de rally en el navegador."},
+  {c:"juegos", d:"dirtbound.fr", url:"https://dirtbound.fr", desc:"Juego de rally en el navegador."},
   {c:"juegos", d:"librecorsa.org", url:"https://librecorsa.org", desc:"Carreras de F1 en el navegador."},
   {c:"juegos", d:"slowroads.io", url:"https://slowroads.io", desc:"Conducir por carreteras generadas en el navegador."},
   {c:"juegos", d:"simulator.electude.com", url:"https://simulator.electude.com", desc:"Simulador de reparación de coches."},
@@ -358,6 +358,16 @@ var ITEMS = [
   {c:"morewebs", d:"apexdrawn.com", url:"https://apexdrawn.com", reel:"https://www.instagram.com/reel/Debxb4ZJh95/", desc:"Dibuja una ruta y se convierte en un circuito 3D jugable multijugador."},
   {c:"morewebs", d:"viperoneone.com", url:"https://viperoneone.com", reel:"https://www.instagram.com/reel/DgyR3qIjrZO/", desc:"Viper 11, simulador de vuelo de combate gratis en el navegador."},
   {c:"morewebs", d:"vgpus.dev", url:"https://vgpus.dev", reel:"https://www.instagram.com/reel/DgvGvSEg2Pp/", desc:"Plantillas web 3D animadas con WebGPU, open source."},
+  {c:"morewebs", d:"pacenoterally.com", url:"https://pacenoterally.com", reel:"https://www.instagram.com/reel/DgHO1xWxpsd/", desc:"Rally cooperativo en el navegador: uno conduce y otro canta las notas."},
+  {c:"morewebs", d:"ridgelinedh.online", url:"https://ridgelinedh.online", reel:"https://www.instagram.com/reel/DgCHKyrAqeL/", desc:"Descenso MTB en el navegador con creador de trails (early access)."},
+  {c:"morewebs", d:"whip.mx", url:"https://whip.mx", reel:"https://www.instagram.com/reel/DgGBdEEtUlk/", desc:"Motocross y trucos gratis en el navegador (beta)."},
+  {c:"morewebs", d:"outposthorizon.online", url:"https://outposthorizon.online", reel:"https://www.instagram.com/reel/DfE10DlRbvD/", desc:"Mundo offroad tranquilo para conducir en el navegador."},
+  {c:"morewebs", d:"kickmx.com", url:"https://www.kickmx.com", reel:"https://www.instagram.com/reel/DfuF516siHk/", desc:"Motocross en el navegador con modo Free Ride."},
+  {c:"morewebs", d:"configurator.techart.de", url:"https://configurator.techart.de", reel:"https://www.instagram.com/reel/DeXCsJPoRFO/", desc:"Configurador TECHART para personalizar Porsches online."},
+  {c:"morewebs", d:"gamelarp.com", url:"https://gamelarp.com", reel:"https://www.instagram.com/reel/Dgpp6p1OfeE/", desc:"Hero Dirt, descenso MTB en el navegador; Project Moto próximamente en la misma web."},
+  {c:"morewebs", d:"bookofshapes.com", url:"https://bookofshapes.com", reel:"https://www.instagram.com/reel/DcjEq2lzbQ0/", desc:"Patrones SVG personalizables para hacer pósters."},
+  {c:"morewebs", d:"mana.gs/play/drink-the-ocean", url:"https://mana.gs/play/drink-the-ocean", reel:"https://www.instagram.com/reel/Dg2ViSItC7E/", desc:"Drink The Ocean: bébete el océano a pajita."},
+  {c:"morewebs", d:"riotters.dev/pastel-shapes", url:"https://riotters.dev/pastel-shapes", reel:"https://www.instagram.com/reel/Dgz7jIOoxn2/", desc:"Formas 3D pastel con físicas en el navegador."},
 
   /* Sin dominio visible */
   {c:"sindominio", d:"Swarm Rebuild", url:"", desc:"Extensión de Chrome para ver cómo se “reconstruye” una web."},
@@ -380,7 +390,10 @@ var ITEMS = [
   {c:"sindominio", d:"Delta", url:"", desc:"Es una app, no una web."},
   {c:"sindominio", d:"Prompts de Karpathy", url:"", reel:"https://www.instagram.com/reel/DgvWwnMxUDS/", desc:"Trucos de prompting de Andrej Karpathy; sin web en el reel."},
   {c:"sindominio", d:"RoadCraft", url:"", reel:"https://www.instagram.com/reel/DbO4N2ItvWM/", desc:"Juego de construir carreteras para PC, PS5 y Xbox."},
-  {c:"sindominio", d:"Citystate Metropolis", url:"", reel:"https://www.instagram.com/reel/DgyDgl-RVFS/", desc:"City-builder de Steam para construir tu propia megaciudad."}
+  {c:"sindominio", d:"Citystate Metropolis", url:"", reel:"https://www.instagram.com/reel/DgyDgl-RVFS/", desc:"City-builder de Steam para construir tu propia megaciudad."},
+  {c:"sindominio", d:"Pixel Path", url:"", reel:"https://www.instagram.com/reel/DfSToXvlRfV/", desc:"Convierte dos lugares reales en un viaje pixel art con OpenStreetMap; el enlace lo mandan por DM."},
+  {c:"sindominio", d:"Dirt Town", url:"", reel:"https://www.instagram.com/reel/Dg2wcK0TkMG/", desc:"Sandbox de tierra cooperativo en Steam (early access), no es una web."},
+  {c:"sindominio", d:"Finding Verity", url:"", reel:"https://www.instagram.com/reel/DfR1xRAN-IY/", desc:"Dashboard de start.me con herramientas OSINT y de ciberseguridad; el enlace exacto lo mandan por DM."}
 ];
 
 var main = document.getElementById("main");
