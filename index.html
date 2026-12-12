@@ -187,6 +187,13 @@
     align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
     background:var(--amber-soft);color:var(--amber);border-radius:999px;padding:4px 9px;
   }
+  .card-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+  .card-links a{
+    font-size:12.5px;font-weight:700;text-decoration:none;border-radius:999px;padding:7px 12px;
+    background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;min-height:32px;
+  }
+  .card-links a.reel{background:var(--surface2);color:var(--ink2);border:1px solid var(--line)}
+  .card-links a:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent)}
 
   .empty{
     display:none;text-align:center;padding:56px 20px;background:var(--surface);
@@ -224,9 +231,9 @@
     <h1>Webs para <em>explorar</em></h1>
     <p class="lede">Una selección de herramientas, juegos, mapas y proyectos interactivos. Filtra o busca para encontrar algo interesante.</p>
     <div class="stats">
-      <div class="stat"><b>64</b><span>webs con enlace directo</span></div>
-      <div class="stat"><b>82</b><span>entradas catalogadas</span></div>
-      <div class="stat"><b>18</b><span>entradas sin enlace</span></div>
+      <div class="stat"><b>72</b><span>webs con enlace directo</span></div>
+      <div class="stat"><b>93</b><span>entradas catalogadas</span></div>
+      <div class="stat"><b>21</b><span>entradas sin enlace</span></div>
       <div class="stat"><b>6</b><span>categorías</span></div>
     </div>
   </div>
@@ -240,7 +247,7 @@
         <input id="search" type="search" placeholder="Buscar una web… prueba “mapas”, “coche” o “3D”" aria-label="Buscar una web" autocomplete="off" />
         <button id="clearSearch" type="button" aria-label="Borrar búsqueda">✕</button>
       </div>
-      <div class="count-pill" aria-live="polite"><b id="visibleCount">82</b><span>resultados</span></div>
+      <div class="count-pill" aria-live="polite"><b id="visibleCount">93</b><span>resultados</span></div>
     </div>
     <div class="pills" id="pills" role="group" aria-label="Filtrar por categoría"></div>
   </div>
@@ -343,6 +350,14 @@ var ITEMS = [
   {c:"morewebs", d:"engx3d.com", url:"https://engx3d.com", desc:"Simulador 3D online para aprender cómo funcionan distintos tipos de maquinaria."},
   {c:"morewebs", d:"rally52.com", url:"https://rally52.com", desc:"Un reto diario de rally: una carretera, tres intentos."},
   {c:"morewebs", d:"well-kept-secrets.vercel.app", url:"https://well-kept-secrets.vercel.app", desc:"Cómo funcionan internet, el cifrado, Bitcoin y los sistemas de seguridad, con animaciones interactivas."},
+  {c:"morewebs", d:"testit3d.com", url:"https://testit3d.com", reel:"https://www.instagram.com/reel/Dg0BpbigY7C/", desc:"Modelos 3D interactivos para aprender cómo funcionan máquinas."},
+  {c:"morewebs", d:"backcountry-101.vercel.app", url:"https://backcountry-101.vercel.app", reel:"https://www.instagram.com/reel/DggE6RSDKEH/", desc:"Lecciones 3D interactivas de supervivencia."},
+  {c:"morewebs", d:"tabworthy.pages.dev", url:"https://tabworthy.pages.dev", reel:"https://www.instagram.com/reel/DfA64yROEIR/", desc:"Directorio curado de 498 webs útiles."},
+  {c:"morewebs", d:"bfcm.shopify.com/skate", url:"https://bfcm.shopify.com/skate", reel:"https://www.instagram.com/reel/DgyKzuwM8GE/", desc:"Juego de skate 3D en el navegador."},
+  {c:"morewebs", d:"blushtools.com", url:"https://blushtools.com", reel:"https://www.instagram.com/reel/Dgh4udRxpvZ/", desc:"Planifica esquemas de iluminación de foto y cine."},
+  {c:"morewebs", d:"apexdrawn.com", url:"https://apexdrawn.com", reel:"https://www.instagram.com/reel/Debxb4ZJh95/", desc:"Dibuja una ruta y se convierte en un circuito 3D jugable multijugador."},
+  {c:"morewebs", d:"viperoneone.com", url:"https://viperoneone.com", reel:"https://www.instagram.com/reel/DgyR3qIjrZO/", desc:"Viper 11, simulador de vuelo de combate gratis en el navegador."},
+  {c:"morewebs", d:"vgpus.dev", url:"https://vgpus.dev", reel:"https://www.instagram.com/reel/DgvGvSEg2Pp/", desc:"Plantillas web 3D animadas con WebGPU, open source."},
 
   /* Sin dominio visible */
   {c:"sindominio", d:"Swarm Rebuild", url:"", desc:"Extensión de Chrome para ver cómo se “reconstruye” una web."},
@@ -362,7 +377,10 @@ var ITEMS = [
   {c:"sindominio", d:"Flip Clock", url:"", desc:"Es una app, no una web."},
   {c:"sindominio", d:"Shizucall Recorder", url:"", desc:"Es una app, no una web."},
   {c:"sindominio", d:"Owndroid", url:"", desc:"Es una app, no una web."},
-  {c:"sindominio", d:"Delta", url:"", desc:"Es una app, no una web."}
+  {c:"sindominio", d:"Delta", url:"", desc:"Es una app, no una web."},
+  {c:"sindominio", d:"Prompts de Karpathy", url:"", reel:"https://www.instagram.com/reel/DgvWwnMxUDS/", desc:"Trucos de prompting de Andrej Karpathy; sin web en el reel."},
+  {c:"sindominio", d:"RoadCraft", url:"", reel:"https://www.instagram.com/reel/DbO4N2ItvWM/", desc:"Juego de construir carreteras para PC, PS5 y Xbox."},
+  {c:"sindominio", d:"Citystate Metropolis", url:"", reel:"https://www.instagram.com/reel/DgyDgl-RVFS/", desc:"City-builder de Steam para construir tu propia megaciudad."}
 ];
 
 var main = document.getElementById("main");
@@ -390,7 +408,17 @@ function render(){
     html += '<div class="grid">';
     items.forEach(function(item){
       var searchText = (item.d + " " + item.desc + " " + cat.title).toLowerCase();
-      if(item.url){
+      if(item.reel){
+        html += '<div class="card' + (item.url ? "" : " name-only") + '" data-search="' + esc(searchText) + '" data-cat="' + cat.id + '">'
+          + '<div class="card-top"><div class="avatar" aria-hidden="true">' + esc(initialOf(item.d)) + '</div></div>'
+          + '<div class="domain">' + esc(item.d) + '</div>'
+          + '<p class="desc">' + esc(item.desc) + '</p>'
+          + (item.url ? "" : '<span class="badge">Sin enlace en el reel</span>')
+          + '<div class="card-links">'
+          + (item.url ? '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">Abrir web ↗</a>' : "")
+          + '<a class="reel" href="' + esc(item.reel) + '" target="_blank" rel="noopener noreferrer">Ver reel</a>'
+          + '</div></div>';
+      } else if(item.url){
         html += '<a class="card" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer" data-search="' + esc(searchText) + '" data-cat="' + cat.id + '">'
           + '<div class="card-top"><div class="avatar" aria-hidden="true">' + esc(initialOf(item.d)) + '</div><div class="go" aria-hidden="true">↗</div></div>'
           + '<div class="domain">' + esc(item.d) + '</div>'
