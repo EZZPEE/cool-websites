@@ -231,10 +231,10 @@
     <h1>Webs para <em>explorar</em></h1>
     <p class="lede">Una selección de herramientas, juegos, mapas y proyectos interactivos. Filtra o busca para encontrar algo interesante.</p>
     <div class="stats">
-      <div class="stat"><b>82</b><span>webs con enlace directo</span></div>
-      <div class="stat"><b>106</b><span>entradas catalogadas</span></div>
-      <div class="stat"><b>24</b><span>entradas sin enlace</span></div>
-      <div class="stat"><b>6</b><span>categorías</span></div>
+      <div class="stat"><b>102</b><span>webs con enlace directo</span></div>
+      <div class="stat"><b>144</b><span>entradas catalogadas</span></div>
+      <div class="stat"><b>42</b><span>entradas sin enlace</span></div>
+      <div class="stat"><b>7</b><span>categorías</span></div>
     </div>
   </div>
 </header>
@@ -247,7 +247,7 @@
         <input id="search" type="search" placeholder="Buscar una web… prueba “mapas”, “coche” o “3D”" aria-label="Buscar una web" autocomplete="off" />
         <button id="clearSearch" type="button" aria-label="Borrar búsqueda">✕</button>
       </div>
-      <div class="count-pill" aria-live="polite"><b id="visibleCount">106</b><span>resultados</span></div>
+      <div class="count-pill" aria-live="polite"><b id="visibleCount">144</b><span>resultados</span></div>
     </div>
     <div class="pills" id="pills" role="group" aria-label="Filtrar por categoría"></div>
   </div>
@@ -369,6 +369,26 @@ var ITEMS = [
   {c:"morewebs", d:"mana.gs/play/drink-the-ocean", url:"https://mana.gs/play/drink-the-ocean", reel:"https://www.instagram.com/reel/Dg2ViSItC7E/", desc:"Drink The Ocean: bébete el océano a pajita."},
   {c:"morewebs", d:"riotters.dev/pastel-shapes", url:"https://riotters.dev/pastel-shapes", reel:"https://www.instagram.com/reel/Dgz7jIOoxn2/", desc:"Formas 3D pastel con físicas en el navegador."},
 
+  {c:"morewebs", d:"habibicode.org/urbanfabric", url:"https://habibicode.org/urbanfabric", reel:"https://www.instagram.com/reel/Dha1yNiBF4D/", desc:"De qué está hecha cada ciudad: parques, calles, coches y aceras en un mapa de datos."},
+  {c:"morewebs", d:"tramocerrado.com", url:"https://tramocerrado.com", reel:"https://www.instagram.com/reel/Dhfj8oMou6x/", desc:"Rally gratis en el navegador, con copiloto con voz y ranking."},
+  {c:"morewebs", d:"supermosh.github.io/live", url:"https://supermosh.github.io/live", reel:"https://www.instagram.com/reel/DhYqSGchyiQ/", desc:"Datamoshing en directo desde la webcam, en el navegador y open source."},
+  {c:"morewebs", d:"split82.itch.io/no-flat-ground", url:"https://split82.itch.io/no-flat-ground", reel:"https://www.instagram.com/reel/Dha7xsKyZC0/", desc:"No Flat Ground: descenso urbano en bici en primera persona por una Génova ficticia."},
+  {c:"morewebs", d:"wesmckinney.com", url:"https://wesmckinney.com", reel:"https://www.instagram.com/reel/DhR1asMBDle/", desc:"Python for Data Analysis, el libro de Wes McKinney gratis online."},
+  {c:"morewebs", d:"trazada.pages.dev", url:"https://trazada.pages.dev", reel:"https://www.instagram.com/reel/DhTU8VJqE0V/", desc:"Trazada: dar la vuelta entera a Nürburgring en el navegador para sacarte el carnet."},
+  {c:"morewebs", d:"tineye.com", url:"https://tineye.com", reel:"https://www.instagram.com/reel/DhQab3nh3EC/", desc:"Búsqueda inversa de imágenes: encuentra copias recortadas o editadas de una foto."},
+  {c:"morewebs", d:"mana.gs/play/tornado-watch", url:"https://mana.gs/play/tornado-watch", reel:"https://www.instagram.com/reel/DhP0PDOANQ1/", desc:"Tornado Watch: caza tornados con una pickup y una cámara, en el navegador."},
+  {c:"morewebs", d:"hitchle.com", url:"https://hitchle.com", reel:"https://www.instagram.com/reel/DhQGW4rRluu/", desc:"Reto diario de aparcar un camión marcha atrás en el menor tiempo."},
+  {c:"morewebs", d:"roka.racing", url:"https://roka.racing", reel:"https://www.instagram.com/reel/DhNxHXOOYjJ/", desc:"ROKA: rally multijugador en el navegador, con chat de voz y mundo abierto."},
+  {c:"morewebs", d:"dunefieldgame.com", url:"https://dunefieldgame.com", reel:"https://www.instagram.com/reel/DhN4ygrxWks/", desc:"Dune Field: camión offroad entre dunas; sale en Steam a principios de 2027."},
+  {c:"morewebs", d:"ragdollfootball.dev", url:"https://ragdollfootball.dev", reel:"https://www.instagram.com/reel/DhK0qgrAlr9/", desc:"Fútbol americano con físicas ragdoll en el navegador, sin registro."},
+  {c:"morewebs", d:"flightle.app", url:"https://flightle.app", reel:"https://www.instagram.com/reel/DhI9UnlzufY/", desc:"Reto diario de aterrizar un avión en pocos intentos."},
+  {c:"morewebs", d:"spawn.co/earth", url:"https://spawn.co/earth", reel:"https://www.instagram.com/reel/DhG5HZryhoD/", desc:"La Tierra a escala 1:1 en el navegador: camina, conduce o vuela a cualquier sitio."},
+  {c:"morewebs", d:"highvale.basicdough1.chatgpt.site", url:"https://highvale.basicdough1.chatgpt.site", reel:"https://www.instagram.com/reel/DhCsofzhtpC/", desc:"Highvale: conducción en mundo abierto estilo GTA en el navegador."},
+  {c:"morewebs", d:"drawtheplot.com", url:"https://drawtheplot.com", reel:"https://www.instagram.com/reel/DgprWDjh2iw/", desc:"Adivina qué busca la gente a partir de gráficas de Google Trends."},
+  {c:"morewebs", d:"github.com/nvbn/thefuck", url:"https://github.com/nvbn/thefuck", reel:"https://www.instagram.com/reel/DgrYBj7ul3E/", desc:"thefuck: escribe fuck tras un typo y corrige tu comando de terminal."},
+  {c:"morewebs", d:"mrfreetools.com", url:"https://mrfreetools.com", reel:"https://www.instagram.com/reel/Dg27C9hx61s/", desc:"Herramientas gratis organizadas por profesión."},
+  {c:"morewebs", d:"iptv-org.github.io/iptv", url:"https://iptv-org.github.io/iptv/index.m3u", reel:"https://www.instagram.com/reel/Dg3VcD9y2fy/", desc:"Playlist pública de canales IPTV para abrir en VLC."},
+  {c:"morewebs", d:"starsim.stargp.eu", url:"https://starsim.stargp.eu", reel:"https://www.instagram.com/reel/Dg2LAxJyqfp/", desc:"STAR: simulador de lanzamiento de cohetes en 3D, gratis."},
   /* Sin dominio visible */
   {c:"sindominio", d:"Swarm Rebuild", url:"", desc:"Extensión de Chrome para ver cómo se “reconstruye” una web."},
   {c:"sindominio", d:"Motor RB26 del GT-R R34", url:"", desc:"Motor interactivo en el navegador."},
@@ -393,7 +413,25 @@ var ITEMS = [
   {c:"sindominio", d:"Citystate Metropolis", url:"", reel:"https://www.instagram.com/reel/DgyDgl-RVFS/", desc:"City-builder de Steam para construir tu propia megaciudad."},
   {c:"sindominio", d:"Pixel Path", url:"", reel:"https://www.instagram.com/reel/DfSToXvlRfV/", desc:"Convierte dos lugares reales en un viaje pixel art con OpenStreetMap; el enlace lo mandan por DM."},
   {c:"sindominio", d:"Dirt Town", url:"", reel:"https://www.instagram.com/reel/Dg2wcK0TkMG/", desc:"Sandbox de tierra cooperativo en Steam (early access), no es una web."},
-  {c:"sindominio", d:"Finding Verity", url:"", reel:"https://www.instagram.com/reel/DfR1xRAN-IY/", desc:"Dashboard de start.me con herramientas OSINT y de ciberseguridad; el enlace exacto lo mandan por DM."}
+  {c:"sindominio", d:"Finding Verity", url:"", reel:"https://www.instagram.com/reel/DfR1xRAN-IY/", desc:"Dashboard de start.me con herramientas OSINT y de ciberseguridad; el enlace exacto lo mandan por DM."},
+  {c:"sindominio", d:"ValiDrive", url:"", reel:"https://www.instagram.com/reel/DhfkeQeFJio/", desc:"Comprueba la capacidad real de un pendrive o tarjeta; gratis para Windows."},
+  {c:"sindominio", d:"Pocket-iOS", url:"", reel:"https://www.instagram.com/reel/DhMRo4GMBUV/", desc:"Mod que mete iOS funcional en el móvil dentro de GTA 6."},
+  {c:"sindominio", d:"Where Water Goes", url:"", reel:"https://www.instagram.com/reel/DhQNh89x_AI/", desc:"Juego cozy de guiar agua en una isla helada para que nazca un pueblo; en Steam."},
+  {c:"sindominio", d:"Senders", url:"", reel:"https://www.instagram.com/reel/DfsKpmGhkz6/", desc:"Motocross mundo abierto con físicas de whip; aún en playtesting."},
+  {c:"sindominio", d:"Downhill Trails", url:"", reel:"https://www.instagram.com/reel/DhQAHZqAWtu/", desc:"Descenso MTB construido con datos LiDAR e IA."},
+  {c:"sindominio", d:"Tokyo Drift", url:"", reel:"https://www.instagram.com/reel/DhBGT0iAHlz/", desc:"Drift en mundo abierto por Tokio en el navegador; el enlace lo mandan si comentas."},
+  {c:"sindominio", d:"Pee Simulator", url:"", reel:"https://www.instagram.com/reel/DgdAe_wRaJi/", desc:"El simulador absurdo de mear a objetivos."},
+  {c:"sindominio", d:"Abismo", url:"", reel:"https://www.instagram.com/reel/DgSoli5I8pb/", desc:"Un océano entero en un HTML de 97 KB, sin imágenes ni sonido grabado; el enlace lo mandan por DM."},
+  {c:"sindominio", d:"ShantyTown", url:"", reel:"https://www.instagram.com/reel/DhI5QHjs0ch/", desc:"City-builder cozy de apilar edificios en miniatura; en Steam para PC y Mac."},
+  {c:"sindominio", d:"Simulación de agua en Desmos", url:"", reel:"https://www.instagram.com/reel/Dg_TTp4Tzaz/", desc:"Física de fluidos hecha solo con ecuaciones en la calculadora gráfica Desmos."},
+  {c:"sindominio", d:"Pigeon Agents", url:"", reel:"https://www.instagram.com/reel/DhJE0lXBXcB/", desc:"Deducción social online con palomas armadas; gratis en Steam."},
+  {c:"sindominio", d:"City Bus Manager", url:"", reel:"https://www.instagram.com/reel/DhDfjxGNbuc/", desc:"Crea tu red de autobuses y tranvías en tu ciudad real."},
+  {c:"sindominio", d:"nocamera", url:"", reel:"https://www.instagram.com/reel/DhC2ENTx1wl/", desc:"Convierte un MacBook en escáner de colores a HEX; gratis y open source, enlace por DM."},
+  {c:"sindominio", d:"Slingshot Field", url:"", reel:"https://www.instagram.com/reel/DhC8ORVxZP_/", desc:"Campo de contraseña de RenderLoop que lanza las contraseñas débiles fuera de la página."},
+  {c:"sindominio", d:"Countersteer", url:"", reel:"https://www.instagram.com/reel/DhB8nW0xECb/", desc:"Simulador de moto supermoto con físicas reales, con puerto de Baqueira; en Steam."},
+  {c:"sindominio", d:"Voxtrona Music", url:"", reel:"https://www.instagram.com/reel/Dg8emKKTIYK/", desc:"Reproductor de música gratis para Android, con letras sincronizadas."},
+  {c:"sindominio", d:"Slap My Machine", url:"", reel:"https://www.instagram.com/reel/Dg5g_34xFUD/", desc:"App para Mac y Windows que cuenta los golpes al portátil y pone sonidos."},
+  {c:"sindominio", d:"GTA en Times Square", url:"", reel:"https://www.instagram.com/reel/DgZKCBHxf7r/", desc:"GTA vibecodeado con IA en Times Square; el enlace lo mandan si comentas."},
 ];
 
 var main = document.getElementById("main");
