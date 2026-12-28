@@ -16,10 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -30,6 +27,19 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: .
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      # deploy-pages busca el artefacto en cuanto arranca y la lista de
+      # artefactos de GitHub tarda en reflejar la subida (actions/deploy-pages#451):
+      # sin esta espera el deploy falla con "No artifacts named github-pages".
+      - name: Wait for the Pages artifact to become visible
+        run: sleep 60
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
